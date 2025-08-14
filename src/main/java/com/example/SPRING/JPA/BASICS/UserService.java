@@ -34,7 +34,7 @@ public class UserService {
     }
 
     public String updateUserName(Integer id, String name){
-        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found with id : " +id));
+        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User name updated with id "+ id));
         user.setName(name);
         userRepository.save(user);
         return "User name updated with id : " + id;
